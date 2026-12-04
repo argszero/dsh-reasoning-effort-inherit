@@ -1,0 +1,4 @@
+# One row: the plugin observes llm/stream and fills in a missing effort.
+- insert:
+    - id: reasoning-effort-inherit
+      name: '@argszero/dsh-reasoning-effort-inherit'
