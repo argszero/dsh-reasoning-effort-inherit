@@ -43,7 +43,7 @@ No configuration and no services.
 
 ## Tests
 
-`node --test tests/*.spec.mjs` — 11 cases, including the Auto review shape (a hand-built request with no effort on a route whose turn already ran), cross-route isolation, and a re-dispatch guard that asserts the adapter is reached exactly once.
+`node --test tests/*.spec.mjs` — 10 cases, including the Auto review shape (a hand-built request with no effort on a route whose turn already ran), cross-route isolation, and a re-dispatch guard that asserts the adapter is reached exactly once. Turn the guard into a pass-through and the four inheritance cases go red while the six pass-through cases stay green: 10 pass becomes 6 pass, 4 fail.
 
 ## Licence
 

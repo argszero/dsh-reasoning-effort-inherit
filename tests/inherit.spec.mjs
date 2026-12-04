@@ -97,8 +97,11 @@ test('an auxiliary call inherits the effort the session already sent', async () 
   // Auto review's call omits it; the guard fills it in before the adapter sees it.
   const chunks = await collect(runtime.stream(reviewRequest('gateway', 'm1')))
 
-  assert.equal(runtime.calls.length, 2)
-  assert.equal(runtime.calls[1].reasoningEffort, 'max')
+  // Two requests reach the runtime: the review's own, then the corrected copy
+  // the plugin re-dispatches. The adapter behind them runs once.
+  assert.equal(runtime.calls.length, 3)
+  assert.equal(runtime.calls[1].purpose, 'auto-review')
+  assert.equal(runtime.calls[2].reasoningEffort, 'max')
   assert.deepEqual(chunks.map(chunk => chunk.type), ['block-start', 'text-delta', 'finish'])
   assert.equal(chunks[1].text, 'adapter:max')
 })
@@ -151,7 +154,7 @@ test('an explicit "off" is inherited verbatim rather than rewritten', async () =
 
   await collect(runtime.stream(reviewRequest('gateway', 'm1')))
 
-  assert.equal(runtime.calls[1].reasoningEffort, 'off')
+  assert.equal(runtime.calls.at(-1).reasoningEffort, 'off')
 })
 
 test('the newest observation wins when a session changes effort', async () => {
@@ -162,7 +165,7 @@ test('the newest observation wins when a session changes effort', async () => {
   await collect(runtime.stream(reviewRequest('gateway', 'm1')))
 
   assert.equal(observedEffort('gateway', 'm1'), 'xhigh')
-  assert.equal(runtime.calls[2].reasoningEffort, 'xhigh')
+  assert.equal(runtime.calls.at(-1).reasoningEffort, 'xhigh')
 })
 
 test('a request naming no route is passed through without recording', async () => {
